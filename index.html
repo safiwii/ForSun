@@ -510,8 +510,9 @@ h1.hero{
   position:relative;border-radius:2px;
   box-shadow:0 28px 66px rgba(0,0,0,.72),0 0 0 .6px rgba(246,223,160,.28);
 }
-#preview canvas{width:min(80vw,298px,52dvh);height:auto;border-radius:2px;display:block}
-.act6-links{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+#preview canvas{width:min(80vw,292px,32dvh);height:auto;border-radius:2px;display:block}
+.act6-links{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:14px}
+.act6-links .link{padding:7px 12px}
 
 /* ── Модалка сохранения на iOS ── */
 #ov{
@@ -578,8 +579,8 @@ h1.hero{
   <div class="sep">✦</div>
   <div class="mc caps" id="date"></div>
   <div class="sub-it" id="sub"></div>
-  <div id="heartCounter">Нажми на слово — перевод&#10;Удержи сердце — фото</div>
-  <button class="link" id="to3" style="margin-top:6px">Дальше — к рассвету ›</button>
+  <div id="heartCounter">Нажми на слово - перевод&#10;Удержи сердце - фото</div>
+  <button class="link" id="to3" style="margin-top:6px">Дальше - к рассвету ›</button>
 </section>
 
 <!-- Плавающая карточка слова -->
@@ -659,7 +660,7 @@ h1.hero{
         <div id="why">
           <h2>Тринадцать лучей</h2>
           <span class="st">✦</span>
-          <p>В каждом — одна причина, почему ты мой рассвет.</p>
+          <p>В каждом - одна причина, почему ты мой рассвет.</p>
         </div>
       </div>
     </div>
@@ -784,6 +785,7 @@ h1.hero{
   <div id="preview"></div>
   <div class="act6-links">
     <button class="link" id="dl2">Сохранить постер</button>
+    <button class="link" id="toHeart">Вернуться к сердцу</button>
     <button class="link" id="replay">Зажечь свечи снова</button>
     <button class="link" id="reread">Перечитать письмо</button>
   </div>
@@ -800,24 +802,25 @@ h1.hero{
 <script>
 window.CONFIG = {
   name: "Таня",
-  dateLabel: "27 декабря · 19 лет",
-  age: 19,
+  dateLabel: "27 декабря",
   coverTopLabel: "ОСОБЫЙ ВЫПУСК · 27 ДЕКАБРЯ",
   coverArchLabel: "27 · XII",
   coverTeaser: "Всю ночь я собирала твой рассвет",
   coverHint: "Включи звук ✦ Так теплее",
-  subtitleLanguages: "110 языков — и всё равно мало",
+  subtitleLanguages: "110 языков - и всё равно мало",
   finalPosterQuote: "Даже самая тёмная ночь заканчивается твоим рассветом.",
-  finalPosterStamp: "ТАНЯ · 27 ДЕКАБРЯ · 19 ЛЕТ · 13 ЛУЧЕЙ И ОДИН РАССВЕТ",
+  finalPosterStamp: "ТАНЯ · 27 ДЕКАБРЯ · 13 ЛУЧЕЙ И ОДИН РАССВЕТ",
   assets: {
-    coverPhoto: "", // "" — ночное окно с полумесяцем (без лица на обложке). Можно вписать путь к другому фото, например "./sky.jpg"
+    coverPhoto: "", // "" - ночное окно с полумесяцем (без лица на обложке). Можно вписать путь к другому фото, например "./sky.jpg"
     portraitPhoto: "./Picsart_26-12-26_15-38-43-682.png", // фото-сюрприз внутри сердца
     posterPhoto: "./Picsart_26-12-26_15-38-43-682.png",   // используется только если posterHeartPhotoOpacity > 0
-    bgMusicUrl: "./music.mp3",
-    // Подгонка фото внутри сердца: focusX (0..1, меньше — левее), focusY (0..1, меньше — выше лицо), zoom (>=1.0)
+    bgMusicUrl: "./music.mp3", // положи свой файл (mp3/m4a/ogg) рядом с index.html и укажи имя здесь
+    bgMusicVolume: 0.5,        // громкость твоей фоновой музыки (от 0.0 до 1.0)
+    useFallbackPad: false,     // false = не включать базовый синтезированный гул, если файла музыки нет
+    // Подгонка фото внутри сердца: focusX (0..1, меньше - левее), focusY (0..1, меньше - выше лицо), zoom (>=1.0)
     heartPhoto: { focusX: 0.48, focusY: 0.08, zoom: 1.0 },
-    // 0 = чистое золотое сердце из 110 языков на финальном постере; например 0.22 = фото слегка проступает сквозь буквы
-    posterHeartPhotoOpacity: 0
+    // 0 = чистое золотое сердце; 0.4 = фото подруги проступает сквозь буквы примерно на 40%
+    posterHeartPhotoOpacity: 0.4
   },
   reasons: [
     ["Твоя улыбка", "С ней даже самое хмурое утро становится светлее."],
@@ -837,7 +840,7 @@ window.CONFIG = {
   letter: {
     greeting: "Танечка,",
     paragraphs: [
-      "С днём рождения. Тебе девятнадцать, и мне хотелось подарить тебе не вещь, а целый рассвет, собранный по лучику.",
+      "С днём рождения. Мне хотелось подарить тебе не вещь, а целый рассвет, собранный по лучику.",
       "Пусть этот год будет бережным к тебе. Пусть рядом будут люди, с которыми спокойно, и дела, от которых загораются глаза.",
       "А когда станет темно, вернись сюда и вспомни: тебя очень любят."
     ],
@@ -921,9 +924,9 @@ function getHeartBox(cx, cy, halfW) {
   };
 }
 
-/* ── Встроенный звуковой движок (Web Audio API — без внешних файлов) ── */
+/* ── Встроенный звуковой движок (Web Audio API - без внешних файлов) ── */
 const SFX = (() => {
-  let ctx = null, muted = false, padMaster = null, padStarted = false;
+  let ctx = null, muted = false, padMaster = null, padStarted = false, keyNoiseBuf = null;
   function ensure() {
     try {
       if (!ctx) {
@@ -999,7 +1002,7 @@ const SFX = (() => {
       padMaster.gain.linearRampToValueAtTime(target, ctx.currentTime + 1.4);
     } catch (e) {}
   }
-function rayChime(idx) {
+  function rayChime(idx) {
     const scale = [523.25, 587.33, 659.25, 783.99, 880, 987.77, 1046.5, 1174.66, 1318.5, 1567.98, 1760, 1975.53, 2093];
     const f = scale[idx % scale.length];
     bell(f, .042, 1.8, 0, 'sine');
@@ -1038,6 +1041,83 @@ function rayChime(idx) {
     bell(987.77, .022, .6, .03, 'triangle');
   }
   function sparkTick() { bell(1318.5 + Math.random() * 260, .009, .24, 0, 'sine'); }
+  function getKeyNoise() {
+    if (keyNoiseBuf) return keyNoiseBuf;
+    const c = ensure(); if (!c) return null;
+    const len = Math.floor(c.sampleRate * .055);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * .014));
+    }
+    keyNoiseBuf = buf;
+    return buf;
+  }
+  function typeKey(delay = 0, heavy = false) {
+    if (muted) return;
+    const c = ensure(); if (!c) return;
+    const buf = getKeyNoise(); if (!buf) return;
+    const now = c.currentTime + delay;
+
+    // Щелчок клавиши по ленте
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const bp = c.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime((heavy ? 1850 : 2150) + Math.random() * 880, now);
+    bp.Q.value = heavy ? 1.55 : 2.15;
+    const ng = c.createGain();
+    const peak = (heavy ? .068 : .046) + Math.random() * .018;
+    ng.gain.setValueAtTime(.0001, now);
+    ng.gain.linearRampToValueAtTime(peak, now + .0018);
+    ng.gain.exponentialRampToValueAtTime(.0001, now + (heavy ? .032 : .022));
+    src.connect(bp).connect(ng).connect(c.destination);
+    src.start(now); src.stop(now + .05);
+
+    // Мягкий глухой удар о валик
+    const osc = c.createOscillator(), og = c.createGain();
+    osc.type = 'triangle';
+    const f0 = (heavy ? 195 : 235) + Math.random() * 48;
+    osc.frequency.setValueAtTime(f0, now);
+    osc.frequency.exponentialRampToValueAtTime(84, now + .022);
+    og.gain.setValueAtTime(.0001, now);
+    og.gain.linearRampToValueAtTime(heavy ? .04 : .028, now + .0015);
+    og.gain.exponentialRampToValueAtTime(.0001, now + .024);
+    osc.connect(og).connect(c.destination);
+    osc.start(now); osc.stop(now + .028);
+  }
+  function typeWord(word = '') {
+    if (muted) return;
+    const clean = String(word).replace(/\s+/g, '');
+    if (!clean) return;
+    const heavyEnd = /[.,!?;:]$/.test(clean);
+    const n = clean.length <= 2 ? 1 : clean.length <= 5 ? 2 : clean.length <= 8 ? 3 : 4;
+    let t = 0;
+    for (let i = 0; i < n; i++) {
+      typeKey(t, heavyEnd && i === n - 1);
+      t += .034 + Math.random() * .022;
+    }
+  }
+  function typeReturnBell() {
+    if (muted) return;
+    const c = ensure(); if (!c) return;
+    bell(2280, .022, .55, 0, 'sine');
+    bell(4560, .006, .35, 0, 'sine');
+    const buf = makeNoise(.08, 'pink'); if (!buf) return;
+    const now = c.currentTime + .02, src = c.createBufferSource();
+    src.buffer = buf;
+    const bp = c.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1150, now);
+    bp.frequency.exponentialRampToValueAtTime(2150, now + .07);
+    bp.Q.value = 1.4;
+    const g = c.createGain();
+    g.gain.setValueAtTime(.0001, now);
+    g.gain.linearRampToValueAtTime(.026, now + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, now + .075);
+    src.connect(bp).connect(g).connect(c.destination);
+    src.start(now); src.stop(now + .085);
+  }
   function candleLight(order) { bell(523.25 + order * 110, .032, 1.35, 0, 'triangle'); }
   function blowOut() {
     if (muted) return;
@@ -1061,7 +1141,7 @@ function rayChime(idx) {
     });
   }
   function setMuted(m) { muted = m; setPad(m ? 0 : 1); }
-  return { ensure, startPad, setPad, rayChime, wordTap, paperRustle, waxCrack, sparkTick, candleLight, blowOut, dawnChord, setMuted };
+  return { ensure, startPad, setPad, rayChime, wordTap, paperRustle, waxCrack, sparkTick, typeWord, typeReturnBell, candleLight, blowOut, dawnChord, setMuted };
 })();
 
 /* ── Загрузка языков с сохранением перевода, транскрипции и кода озвучки ── */
@@ -1399,10 +1479,21 @@ function go(n) {
   if (n === 1) buildHeart();
 }
 
-const music = new Audio(C.assets.bgMusicUrl);
-music.loop = true;
-let fadeT, hasMusic = false, isMuted = false;
+const musicUrl = String(C.assets.bgMusicUrl || '').trim();
+const music = musicUrl ? new Audio(musicUrl) : null;
+let fadeT, hasMusic = false, musicFailed = false, isMuted = false;
+if (music) {
+  music.loop = true;
+  music.preload = 'auto';
+  music.setAttribute('playsinline', '');
+  music.addEventListener('error', () => { musicFailed = true; hasMusic = false; });
+}
+function targetMusicVol() {
+  const v = Number(C.assets.bgMusicVolume);
+  return Number.isFinite(v) ? clamp(v, 0, 1) : 0.5;
+}
 function fadeMusic(to, ms) {
+  if (!music) return;
   clearInterval(fadeT);
   const from = music.volume, t0 = performance.now();
   fadeT = setInterval(() => {
@@ -1411,12 +1502,31 @@ function fadeMusic(to, ms) {
     if (k === 1) { clearInterval(fadeT); if (to === 0) music.pause(); }
   }, 32);
 }
+function startBgMusic() {
+  if (isMuted) return;
+  if (music && !musicFailed) {
+    if (!music.paused) { hasMusic = true; fadeMusic(targetMusicVol(), 900); return; }
+    try { music.volume = 0; } catch (e) {}
+    music.play().then(() => {
+      hasMusic = true;
+      fadeMusic(targetMusicVol(), 1800);
+    }).catch(() => {
+      hasMusic = false;
+      if (C.assets.useFallbackPad) SFX.startPad();
+    });
+  } else if (C.assets.useFallbackPad) {
+    SFX.startPad();
+  }
+}
 $('#snd').onclick = () => {
   SFX.ensure();
   isMuted = !isMuted;
-  music.muted = isMuted;
+  if (music) music.muted = isMuted;
   SFX.setMuted(isMuted);
-  if (!isMuted && !hasMusic) SFX.startPad();
+  if (!isMuted) {
+    if (music && !musicFailed && music.paused) startBgMusic();
+    else if (!hasMusic && C.assets.useFallbackPad) SFX.startPad();
+  }
   $('#wave').setAttribute('d', isMuted ? 'M16 9.5l5.5 5M21.5 9.5l-5.5 5' : 'M15.5 9.2q2.2 2.8 0 5.6M18.6 6.4q4.2 5.6 0 11.2');
 };
 
@@ -1604,21 +1714,27 @@ function drawPosterWordHeart(c, cx, cy, halfW, langs, img) {
   c.fillStyle = halo;
   c.beginPath(); c.arc(cx, cy, halfW * 1.48, 0, PI * 2); c.fill();
 
-  // Опциональный едва заметный портрет под буквами (если posterHeartPhotoOpacity > 0)
+  // Портрет внутри сердца под буквами (управляется через posterHeartPhotoOpacity, сейчас 0.4)
   const photoOp = clamp(Number(C.assets.posterHeartPhotoOpacity || 0), 0, 1);
   if (img && photoOp > 0) {
     const pc = make(W, H), px = pc.getContext('2d');
     const hp = C.assets.heartPhoto || { focusX: 0.48, focusY: 0.08, zoom: 1.0 };
     traceHeartPath(px, lcx, lcy, halfW);
     px.save(); px.clip();
+    px.fillStyle = '#070E22';
+    px.fillRect(0, 0, W, H);
     drawPhotoFocused(px, img, box.x - ox, box.y - oy, box.w, box.h, hp.focusX, hp.focusY, hp.zoom);
-    // Мягкая тёмно-золотая тонировка
+    // Деликатное тёплое золочение без перебора, чтобы лицо оставалось естественным
     px.globalCompositeOperation = 'color';
-    px.fillStyle = '#C99B58'; px.fillRect(0, 0, W, H);
+    px.globalAlpha = 0.45;
+    px.fillStyle = '#C99B58';
+    px.fillRect(0, 0, W, H);
     px.globalCompositeOperation = 'source-over';
-    const vig = px.createRadialGradient(lcx, lcy - box.h * 0.04, halfW * 0.35, lcx, lcy, halfW * 1.08);
-    vig.addColorStop(0, 'rgba(4,7,17,.08)');
-    vig.addColorStop(1, 'rgba(4,7,17,.68)');
+    px.globalAlpha = 1;
+    const vig = px.createRadialGradient(lcx, lcy - box.h * 0.04, halfW * 0.38, lcx, lcy, halfW * 1.08);
+    vig.addColorStop(0, 'rgba(4,7,17,.02)');
+    vig.addColorStop(0.75, 'rgba(4,7,17,.22)');
+    vig.addColorStop(1, 'rgba(4,7,17,.58)');
     px.fillStyle = vig; px.fillRect(0, 0, W, H);
     px.restore();
     c.save(); c.globalAlpha = photoOp; c.drawImage(pc, ox, oy); c.restore();
@@ -1645,13 +1761,13 @@ function drawPosterWordHeart(c, cx, cy, halfW, langs, img) {
   }
   t.globalAlpha = 1;
 
-  // Красим буквы плавным радиальным золотым градиентом (центр — светлая слоновая кость, края — мягкое золото)
+  // Красим буквы плавным радиальным золотым градиентом (центр - светлая слоновая кость, края - мягкое золото)
   t.globalCompositeOperation = 'source-in';
   const tg = t.createRadialGradient(lcx, lcy - box.h * 0.08, halfW * 0.06, lcx, lcy, halfW * 1.12);
   tg.addColorStop(0, '#FFFDF4');
   tg.addColorStop(0.36, '#F7E1A4');
-  tg.addColorStop(0.76, '#D6B672');
-  tg.addColorStop(1, 'rgba(182,148,88,.62)');
+  tg.addColorStop(0.76, '#DFC17C');
+  tg.addColorStop(1, 'rgba(210,178,108,.76)');
   t.fillStyle = tg;
   t.fillRect(0, 0, W, H);
 
@@ -1661,7 +1777,14 @@ function drawPosterWordHeart(c, cx, cy, halfW, langs, img) {
   t.fillStyle = '#FFFFFF';
   t.fill();
 
+  // Лёгкая тень под словами, чтобы текст чисто читался поверх фото
+  c.save();
+  if (photoOp > 0) {
+    c.shadowColor = 'rgba(4,7,17,.58)';
+    c.shadowBlur = 4;
+  }
   c.drawImage(tc, ox, oy);
+  c.restore();
 
   // Тонкий деликатный контур + мерцающие точки вдоль линии сердца
   c.save();
@@ -1926,7 +2049,7 @@ async function buildPoster(final) {
     // Тихий заголовок сверху
     drawSpaced(c, C.dateLabel.toUpperCase(), 156, 22, .26, 'rgba(227,203,143,.78)', 860);
 
-    // Вместо арки — то самое золотое сердце из 110 языков
+    // Вместо арки - то самое золотое сердце из 110 языков
     drawPosterWordHeart(c, 540, 560, 336, resolveLanguages(), pImg);
 
     const hl = c.createLinearGradient(48, 0, 1032, 0);
@@ -2026,7 +2149,7 @@ async function buildHeart() {
   const halfW = W * 0.445;
   heartGeom = getHeartBox(hcx, hcy, halfW);
 
-// Рисуем фото строго по bounding-box самого сердца (а не всего квадрата — так лицо не режется по бокам и сверху!)
+  // Рисуем фото строго по bounding-box самого сердца (а не всего квадрата - так лицо не режется по бокам и сверху!)
   const src = make(W, H), s = src.getContext('2d');
   const hp = C.assets.heartPhoto || { focusX: 0.48, focusY: 0.08, zoom: 1.0 };
   if (img) {
@@ -2064,7 +2187,7 @@ async function buildHeart() {
     }
   }
 
-  // Строим тонированную карту БЕЗ ступенчатой маски — альфа наложится одним гладким векторным клипом!
+  // Строим тонированную карту БЕЗ ступенчатой маски - альфа наложится одним гладким векторным клипом!
   const U = s.createImageData(W, H), M = s.createImageData(W, H);
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -2075,10 +2198,10 @@ async function buildHeart() {
       const vig = r < .76 ? 1 : clamp(1 - (r - .76) * 1.45, .36, 1);
       const lv = l * vig;
 
-      // Для фото при удержании — чистый тёплый сепийно-ночной портрет
+      // Для фото при удержании - чистый тёплый сепийно-ночной портрет
       U.data.set([10 + 216 * lv, 16 + 184 * lv, 34 + 104 * lv, 255], i);
 
-      // Для букв — подняли нижнюю границу яркости, чтобы край сердца красиво читался
+      // Для букв - подняли нижнюю границу яркости, чтобы край сердца красиво читался
       const col = lv < .18
         ? [132, 112, 78, .44 + lv * .6]
         : lv < .48
@@ -2151,8 +2274,8 @@ async function buildHeart() {
 function updateHeartCounter() {
   const tot = allLangs.length || 110;
   $('#heartCounter').textContent = openedSet.size
-    ? `Открыто ${openedSet.size} / ${tot}\nНажми на слово — перевод`
-    : 'Нажми на слово — перевод\nУдержи сердце — фото';
+    ? `Открыто ${openedSet.size} / ${tot}\nНажми на слово - перевод`
+    : 'Нажми на слово - перевод\nУдержи сердце - фото';
 }
 
 function drawHeart(now) {
@@ -2235,7 +2358,7 @@ $('#wcSpeak').onclick = () => {
       const prefix = code.slice(0, 2).toLowerCase();
       const match = vs.find(v => v.lang.toLowerCase() === code.toLowerCase()) || vs.find(v => v.lang.toLowerCase().startsWith(prefix));
       if (match) u.voice = match;
-      else $('#wcNote').textContent = 'На устройстве нет голоса для этого языка — попробуем прочитать стандартным';
+      else $('#wcNote').textContent = 'На устройстве нет голоса для этого языка - попробуем прочитать стандартным';
     }
     u.onerror = () => { $('#wcNote').textContent = 'Озвучка недоступна для этой фразы'; };
     speechSynthesis.speak(u);
@@ -2437,17 +2560,19 @@ function typeStep() {
   if (act !== 3 || $('#letterWrap').hidden) return;
   const words = $('#paperContent').querySelectorAll('.w');
   const s = words[wordIdx++];
-  if (!s) { activeWordEl = null; $('#to5').hidden = false; return; }
+  if (!s) { activeWordEl = null; SFX.typeReturnBell(); $('#to5').hidden = false; return; }
   s.classList.add('in'); activeWordEl = s; penIsSep = !!s.dataset.sep;
   const paper = $('#paper'), pr = paper.getBoundingClientRect(), rr = s.getBoundingClientRect();
   if (rr.bottom > pr.bottom - 52) {
     paper.scrollTo({ top: Math.max(0, s.offsetTop - paper.clientHeight * .58), behavior: 'smooth' });
   }
   if (penIsSep) {
+    SFX.typeReturnBell();
     SFX.sparkTick();
     burst(rr.left + rr.width / 2, rr.top + rr.height / 2, 2, .35);
-    typeT = setTimeout(typeStep, 260);
+    typeT = setTimeout(typeStep, 280);
   } else {
+    SFX.typeWord(s.textContent || '');
     burst(rr.right, rr.top + rr.height * .55, 1, .28);
     typeT = setTimeout(typeStep, clamp(rr.width * 2.0, 68, 175) + (s.dataset.end ? 190 : 12));
   }
@@ -2570,7 +2695,7 @@ function startCake() {
   updateCandleDots();
   setSay(''); setTap('');
   later(() => {
-    if (act === 4 && S && !S.lit) setTap('Нажми на звезду — зажечь свечи');
+    if (act === 4 && S && !S.lit) setTap('Нажми на звезду - зажечь свечи');
   }, 3350);
 }
 
@@ -2593,7 +2718,7 @@ function igniteCandles() {
   later(() => {
     if (act !== 4 || !S || S.blown) return;
     S.ready = true;
-    setSay('Загадай желание — и коснись свечей');
+    setSay('Загадай желание - и коснись свечей');
     setTap('Нажми на торт или подуй');
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) $('#micBtn').hidden = false;
   }, 1900);
@@ -2902,19 +3027,22 @@ async function showFinale() {
 $('#enter').onclick = () => {
   if (act !== 0) return;
   SFX.ensure();
-  try { music.volume = 0; } catch (e) {}
-  music.play().then(() => {
-    hasMusic = true;
-    fadeMusic(.5, 1800);
-  }).catch(() => {
-    hasMusic = false;
-    SFX.startPad();
-  });
+  startBgMusic();
   go(1);
 };
 $('#to3').onclick = () => { if (act !== 1) return; SFX.ensure(); go(2); };
 const toCake = () => { go(4); startCake(); };
 $('#to5').onclick = () => { if (act !== 3 || performance.now() - lastGoAt < 350) return; toCake(); };
+$('#toHeart').onclick = () => {
+  if (act !== 5 || performance.now() - lastGoAt < 650) return;
+  SFX.ensure();
+  closeWordCard();
+  revealTo = 0;
+  heartZoomed = false; panX = 0; panY = 0;
+  applyHeartTransform();
+  $('#heartZoomBtn').textContent = '+ Зум';
+  go(1);
+};
 $('#replay').onclick = () => { if (act !== 5 || performance.now() - lastGoAt < 650) return; toCake(); };
 $('#reread').onclick = () => {
   if (act !== 5 || performance.now() - lastGoAt < 650) return;
